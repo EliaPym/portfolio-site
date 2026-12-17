@@ -22,21 +22,35 @@ export function AnimatedGradientText({
   ...props
 }: AnimatedGradientTextProps) {
   return (
-    <span
-      style={
-        {
-          "--bg-size": `${speed * 300}%`,
-          "--color-from": colorFrom,
-          "--color-to": colorTo,
-        } as React.CSSProperties
-      }
-      className={cn(
-        `inline animate-gradient bg-gradient-to-r from-[var(--color-from)] via-[var(--color-to)] to-[var(--color-from)] bg-[length:var(--bg-size)_100%] bg-clip-text text-transparent`,
-        className,
-      )}
-      {...props}
-    >
-      {children}
+    <span className="relative inline-block">
+      {/* Shadow element */}
+      <span
+        className={cn(
+          "absolute blur-[2px] opacity-60 text-black translate-x-[2px] translate-y-[2px]",
+          className
+        )}
+        {...props}
+      >
+        {children}
+      </span>
+
+      {/* Main gradient text */}
+      <span
+        style={
+          {
+            "--bg-size": `${speed * 300}%`,
+            "--color-from": colorFrom,
+            "--color-to": colorTo,
+          } as React.CSSProperties
+        }
+        className={cn(
+          `relative inline animate-gradient bg-gradient-to-r from-[var(--color-from)] via-[var(--color-to)] to-[var(--color-from)] bg-[length:var(--bg-size)_100%] bg-clip-text text-transparent`,
+          className
+        )}
+        {...props}
+      >
+        {children}
+      </span>
     </span>
   );
 }

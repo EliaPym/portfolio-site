@@ -7,7 +7,7 @@ import {
 
 export default function TerminalWrapper() {
   return (
-    <Terminal className="text-base-content">
+    <Terminal className="shadow-lg shadow-black/70 text-base-content">
       <TypingAnimation>
         $ sudo find ~/ -name &quot;career_path&quot;
       </TypingAnimation>
@@ -59,6 +59,10 @@ export default function TerminalWrapper() {
       </AnimatedSpan>
 
       <TypingAnimation delay={17000}>$ sudo rm -rf /*</TypingAnimation>
+
+      <AnimatedSpan delay={18500} className="pl-4">
+        Goodbye World!
+      </AnimatedSpan>
 
       <AnimatedSpan
         delay={19000}
